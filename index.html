@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scriptbloxkelvin</title>
+<meta name="claude:search" content="Página inicial preta do site scriptbloxkelvin, com o nome em letras grandes e a mensagem seja bem-vindo. Um botão abre uma nova aba com a ajuda de scripts Luau para Roblox Studio. Ao entrar, um aviso de cookies pede para aceitar ou recusar. Parece uma tela de entrada de um portal de scripts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: jovem, direto, como tela de entrada de jogo
+   IDEA: terminal de código no escuro, o nome brilha como título de jogo
+   PICTURE: linhas de código Luau flutuando ao fundo
+   COLOUR and TYPE: preto puro, branco, vermelho #ff3b3b; Rubik 900 + JetBrains Mono
+   LAYOUT: tudo centralizado em uma tela, botão grande abaixo */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f5;--mut:#8a8a8a;--acc:#ff3b3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:grid;place-items:center}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;font:13px/1.9 "JetBrains Mono",monospace;color:#1c1c1c;white-space:pre;padding:20px}
+.bg span{display:block;animation:sobe 40s linear infinite}
+@keyframes sobe{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.bg span{animation:none}}
+main{position:relative;text-align:center;padding:40px 20px;max-width:900px}
+h1{margin:0;font-weight:900;font-size:clamp(40px,10vw,104px);line-height:1;letter-spacing:-.03em;word-break:break-word}
+h1 b{color:var(--acc);font-weight:900}
+.bem{margin:18px 0 44px;font-size:clamp(18px,3vw,24px);color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--acc);color:#000;font-weight:600;font-size:18px;text-decoration:none;padding:18px 34px;border-radius:14px;min-height:44px;transition:transform .15s,box-shadow .15s;box-shadow:0 0 0 0 rgba(255,59,59,.5)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(255,59,59,.7)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.btn svg{width:20px;height:20px}
+.nota{margin-top:22px;font-size:13px;color:#555}
+.ck{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);width:min(560px,calc(100% - 32px));background:#0d0d0d;border:1px solid #2a2a2a;border-radius:16px;padding:20px;z-index:50;box-shadow:0 20px 60px -10px rgba(0,0,0,.9);transition:transform .35s ease;font-family:Rubik,system-ui,sans-serif;text-align:left}
+.ck.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.ck{transition:none}}
+.ck h3{margin:0 0 6px;font-size:18px;color:#f5f5f5}
+.ck p{margin:0 0 16px;font-size:15px;color:#9a9a9a;line-height:1.5}
+.ck .bt{display:flex;gap:10px;flex-wrap:wrap}
+.ck button{flex:1 1 140px;font:600 15px Rubik,sans-serif;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer;border:1px solid #333;background:transparent;color:#f5f5f5}
+.ck button.ac{background:#ff3b3b;border-color:#ff3b3b;color:#000}
+.ck button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span id="code"></span></div>
+<main>
+  <h1>scriptblox<b>kelvin</b></h1>
+  <p class="bem">Seja bem-vindo</p>
+  <a class="btn" href="ajuda.html" target="_blank" rel="noopener">
+    Ver ajuda com scripts
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+  </a>
+  <p class="nota">Abre em uma nova aba</p>
+</main>
+<script>
+{
+  const linhas=['local parte = Instance.new("Part")','parte.Anchored = true','parte.Parent = workspace','for i = 1, 10 do','  print("Olá", i)','end','local function pular(h)','  h.JumpPower = 100','end','game.Players.PlayerAdded:Connect(function(p)','  print(p.Name .. " entrou!")','end)','bloco.Touched:Connect(function(hit)','  hit.Parent.Humanoid.Health = 0','end)','task.wait(1)','local moedas = 0','moedas += 10'];
+  const txt=Array.from({length:6},()=>linhas.join('\n')).join('\n');
+  document.getElementById('code').textContent=txt+'\n'+txt;
+}
+</script>
+<div class="ck" id="ck" role="dialog" aria-labelledby="ckt" aria-describedby="ckd" hidden>
+  <h3 id="ckt">🍪 Cookies</h3>
+  <p id="ckd">Este site usa cookies para lembrar suas preferências e melhorar sua experiência. Você aceita?</p>
+  <div class="bt"><button type="button" id="ckn">Recusar</button><button type="button" class="ac" id="cky">Aceitar</button></div>
+</div>
+<script>
+{
+  const K="sbk-cookies",box=document.getElementById("ck");
+  let salvo=null;try{salvo=localStorage.getItem(K)}catch(e){}
+  if(!salvo){box.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add("on")));}
+  const fechar=v=>{try{localStorage.setItem(K,v)}catch(e){}box.classList.remove("on");setTimeout(()=>box.hidden=true,400);};
+  document.getElementById("cky").addEventListener("click",()=>fechar("aceito"));
+  document.getElementById("ckn").addEventListener("click",()=>fechar("recusado"));
+}
+</script>
+</body>
+</html>

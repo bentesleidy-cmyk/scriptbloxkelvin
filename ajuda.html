@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajuda com scripts</title>
+<meta name="claude:search" content="Página preta de ajuda com scripts Luau para Roblox Studio, do site scriptbloxkelvin. Traz dezenas de exemplos de código comentados, do básico (variáveis, funções, loops) até moedas, portas, teleporte, GUI e salvar dados. Dá para buscar, filtrar por categoria e copiar cada script. Um aviso de cookies aparece na primeira visita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor amigo, frases curtas, explica o que cada linha faz
+   IDEA: caderno de receitas de código num editor escuro
+   PICTURE: os próprios blocos de código, grandes, com destaque de cores
+   COLOUR and TYPE: preto, branco, vermelho #ff3b3b; Rubik + JetBrains Mono
+   LAYOUT: título, busca e filtros no topo, cards de exemplo em grade */
+:root{color-scheme:dark;--bg:#000;--card:#0d0d0d;--line:#222;--ink:#f5f5f5;--mut:#9a9a9a;--acc:#ff3b3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.top{font-weight:900;font-size:15px;color:var(--mut);text-decoration:none}
+.top b{color:var(--acc)}
+h1{font-weight:900;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:18px 0 10px;text-wrap:balance}
+.sub{color:var(--mut);max-width:62ch;margin:0 0 28px}
+.ctrl{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);padding:14px 0;border-bottom:1px solid var(--line)}
+#q{width:100%;font:16px Rubik,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 16px;min-height:48px}
+#q:focus-visible,.chip:focus-visible,.cp:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:600 14px Rubik,sans-serif;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#000}
+.count{font-size:13px;color:var(--mut);margin:18px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.hd{padding:18px 20px 12px}
+.tag{font-size:13px;color:var(--acc);font-weight:600}
+.card h2{font-size:20px;margin:4px 0 6px;line-height:1.2}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.onde{margin-top:10px;font-size:13px;color:#cfcfcf}
+.onde code{background:#1a1a1a;padding:2px 6px;border-radius:6px;font:13px "JetBrains Mono",monospace}
+.code{position:relative;margin-top:auto;border-top:1px solid var(--line);background:#050505}
+pre{margin:0;padding:18px 20px;overflow-x:auto;font:13.5px/1.65 "JetBrains Mono",monospace;tab-size:4}
+.cp{position:absolute;top:10px;right:10px;font:600 13px Rubik,sans-serif;background:#1c1c1c;color:var(--ink);border:1px solid #333;border-radius:8px;padding:8px 12px;min-height:36px;cursor:pointer}
+.cp.ok{background:var(--acc);color:#000;border-color:var(--acc)}
+.k{color:#ff6b6b}.s{color:#a5e38a}.c{color:#666;font-style:italic}.n{color:#ffb86b}
+.vazio{color:var(--mut);padding:40px 0;text-align:center}
+footer{color:#555;font-size:13px;text-align:center;padding:30px 16px 50px}
+.ck{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);width:min(560px,calc(100% - 32px));background:#0d0d0d;border:1px solid #2a2a2a;border-radius:16px;padding:20px;z-index:50;box-shadow:0 20px 60px -10px rgba(0,0,0,.9);transition:transform .35s ease;font-family:Rubik,system-ui,sans-serif;text-align:left}
+.ck.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.ck{transition:none}}
+.ck h3{margin:0 0 6px;font-size:18px;color:#f5f5f5}
+.ck p{margin:0 0 16px;font-size:15px;color:#9a9a9a;line-height:1.5}
+.ck .bt{display:flex;gap:10px;flex-wrap:wrap}
+.ck button{flex:1 1 140px;font:600 15px Rubik,sans-serif;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer;border:1px solid #333;background:transparent;color:#f5f5f5}
+.ck button.ac{background:#ff3b3b;border-color:#ff3b3b;color:#000}
+.ck button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="band">
+  <a class="top" href="index.html">scriptblox<b>kelvin</b></a>
+  <h1>Aqui está sua ajuda com scripts</h1>
+  <p class="sub">Exemplos de Luau para criar seus próprios jogos no Roblox Studio. Cada um diz onde colocar o script e explica o que as linhas fazem. Copie, cole e teste com o botão Play.</p>
+  <div class="ctrl">
+    <input id="q" type="search" placeholder="Buscar exemplo, ex.: porta, moeda, loop…" aria-label="Buscar exemplo">
+    <div class="chips" id="chips"></div>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</div>
+<footer>scriptbloxkelvin · scripts para Roblox Studio</footer>
+<script>
+{
+const EX=[
+{cat:"Básico",t:"Variáveis",d:"Guardar valores com local: textos, números e verdadeiro/falso.",o:"Script em ServerScriptService",c:`-- local cria uma variável
+local nome = "Kelvin"      -- texto
+local idade = 14           -- número
+local vivo = true          -- verdadeiro ou falso
+
+print(nome)                -- mostra no Output
+print("Idade: " .. idade)  -- .. junta textos`},
+{cat:"Básico",t:"Mexer em números",d:"Somar, subtrair e aumentar uma variável.",o:"Script em ServerScriptService",c:`local moedas = 10
+moedas = moedas + 5    -- agora 15
+moedas += 5            -- atalho, agora 20
+moedas -= 3            -- agora 17
+local dobro = moedas * 2
+print("Moedas:", moedas, "Dobro:", dobro)`},
+{cat:"Básico",t:"Funções",d:"Criar um bloco de código que você chama quando quiser.",o:"Script em ServerScriptService",c:`-- cria a função
+local function somar(a, b)
+	return a + b
+end
+
+local function saudar(nome)
+	print("Olá, " .. nome .. "!")
+end
+
+saudar("Kelvin")
+print(somar(3, 4))   -- 7`},
+{cat:"Básico",t:"If (se / senão)",d:"Tomar decisões no código.",o:"Script em ServerScriptService",c:`local vida = 30
+
+if vida <= 0 then
+	print("Morreu")
+elseif vida < 50 then
+	print("Cuidado, vida baixa!")
+else
+	print("Tudo certo")
+end`},
+{cat:"Básico",t:"Loop for",d:"Repetir algo um número certo de vezes.",o:"Script em ServerScriptService",c:`-- conta de 1 até 5
+for i = 1, 5 do
+	print("Número", i)
+end
+
+-- contagem regressiva
+for i = 10, 1, -1 do
+	print(i)
+	task.wait(1)   -- espera 1 segundo
+end
+print("Já!")`},
+{cat:"Básico",t:"Loop while",d:"Repetir enquanto algo for verdade.",o:"Script em ServerScriptService",c:`local energia = 5
+
+while energia > 0 do
+	print("Energia:", energia)
+	energia -= 1
+	task.wait(0.5)
+end
+print("Sem energia")`},
+{cat:"Básico",t:"Tabelas (listas)",d:"Guardar vários valores em uma variável só.",o:"Script em ServerScriptService",c:`local frutas = {"Maçã", "Banana", "Uva"}
+print(frutas[1])         -- Maçã
+table.insert(frutas, "Manga")
+print(#frutas)           -- 4 itens
+
+for i, fruta in ipairs(frutas) do
+	print(i, fruta)
+end
+
+-- tabela com nomes
+local jogador = {nome = "Kelvin", nivel = 3}
+print(jogador.nome, jogador.nivel)`},
+{cat:"Partes",t:"Criar um bloco pelo script",d:"Fazer uma Part aparecer no mapa.",o:"Script em ServerScriptService",c:`local parte = Instance.new("Part")
+parte.Size = Vector3.new(6, 1, 6)       -- largura, altura, fundo
+parte.Position = Vector3.new(0, 10, 0)
+parte.BrickColor = BrickColor.new("Bright red")
+parte.Material = Enum.Material.Neon
+parte.Anchored = true                    -- não cai
+parte.Parent = workspace                 -- coloca no mapa`},
+{cat:"Partes",t:"Bloco que muda de cor",d:"O bloco troca de cor sozinho sem parar.",o:"Script dentro da Part",c:`local bloco = script.Parent
+
+while true do
+	bloco.BrickColor = BrickColor.Random()
+	task.wait(0.5)
+end`},
+{cat:"Partes",t:"Bloco que gira",d:"Faz uma peça girar como hélice.",o:"Script dentro da Part (Anchored ligado)",c:`local bloco = script.Parent
+
+while true do
+	bloco.CFrame = bloco.CFrame * CFrame.Angles(0, math.rad(3), 0)
+	task.wait()
+end`},
+{cat:"Partes",t:"Chuva de blocos",d:"Cria blocos em lugares aleatórios caindo do céu.",o:"Script em ServerScriptService",c:`for i = 1, 30 do
+	local p = Instance.new("Part")
+	p.Size = Vector3.new(2, 2, 2)
+	p.Position = Vector3.new(math.random(-50, 50), 60, math.random(-50, 50))
+	p.BrickColor = BrickColor.Random()
+	p.Parent = workspace
+	game:GetService("Debris"):AddItem(p, 10)  -- some depois de 10 s
+	task.wait(0.2)
+end`},
+{cat:"Toque",t:"Lava (bloco que mata)",d:"Quem encostar perde toda a vida.",o:"Script dentro da Part",c:`local lava = script.Parent
+
+lava.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.Health = 0
+	end
+end)`},
+{cat:"Toque",t:"Bloco de dano",d:"Tira um pouco de vida por toque, com tempo de espera.",o:"Script dentro da Part",c:`local bloco = script.Parent
+local esperando = {}
+
+bloco.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and not esperando[humanoid] then
+		esperando[humanoid] = true
+		humanoid:TakeDamage(20)
+		task.wait(1)            -- só machuca de novo após 1 s
+		esperando[humanoid] = nil
+	end
+end)`},
+{cat:"Toque",t:"Bloco de cura",d:"Recupera a vida de quem pisar.",o:"Script dentro da Part",c:`local bloco = script.Parent
+
+bloco.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.Health = humanoid.MaxHealth
+	end
+end)`},
+{cat:"Toque",t:"Bloco de velocidade",d:"Deixa o jogador mais rápido por 5 segundos.",o:"Script dentro da Part",c:`local bloco = script.Parent
+
+bloco.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and humanoid.WalkSpeed == 16 then
+		humanoid.WalkSpeed = 50
+		task.wait(5)
+		humanoid.WalkSpeed = 16   -- volta ao normal
+	end
+end)`},
+{cat:"Toque",t:"Pulo gigante",d:"Trampolim que faz o jogador pular alto.",o:"Script dentro da Part",c:`local trampolim = script.Parent
+
+trampolim.Touched:Connect(function(hit)
+	local root = hit.Parent:FindFirstChild("HumanoidRootPart")
+	if root then
+		root.AssemblyLinearVelocity = Vector3.new(0, 120, 0)
+	end
+end)`},
+{cat:"Toque",t:"Teleporte",d:"Pisou em um bloco, vai parar em outro.",o:"Script dentro da Part \"PortalA\" (crie também uma Part \"PortalB\")",c:`local portalA = script.Parent
+local portalB = workspace:WaitForChild("PortalB")
+
+portalA.Touched:Connect(function(hit)
+	local root = hit.Parent:FindFirstChild("HumanoidRootPart")
+	if root then
+		root.CFrame = portalB.CFrame + Vector3.new(0, 5, 0)
+	end
+end)`},
+{cat:"Toque",t:"Checkpoint",d:"Salva o ponto onde o jogador vai renascer.",o:"Script dentro de um SpawnLocation",c:`local check = script.Parent
+
+check.Touched:Connect(function(hit)
+	local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+	if player then
+		player.RespawnLocation = check
+		check.BrickColor = BrickColor.new("Lime green")
+	end
+end)`},
+{cat:"Jogadores",t:"Mensagem quando alguém entra",d:"Avisa no Output o nome de quem entrou e saiu.",o:"Script em ServerScriptService",c:`local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+	print(player.Name .. " entrou no jogo!")
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	print(player.Name .. " saiu.")
+end)`},
+{cat:"Jogadores",t:"Placar de moedas (leaderstats)",d:"Mostra as moedas de cada jogador no canto da tela.",o:"Script em ServerScriptService",c:`game.Players.PlayerAdded:Connect(function(player)
+	local stats = Instance.new("Folder")
+	stats.Name = "leaderstats"   -- precisa ter esse nome
+	stats.Parent = player
+
+	local moedas = Instance.new("IntValue")
+	moedas.Name = "Moedas"
+	moedas.Value = 0
+	moedas.Parent = stats
+end)`},
+{cat:"Jogadores",t:"Moeda para pegar",d:"Encostou, ganha 10 moedas e a moeda some. Use com o placar acima.",o:"Script dentro da Part da moeda",c:`local moeda = script.Parent
+
+moeda.Touched:Connect(function(hit)
+	local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+	if player then
+		player.leaderstats.Moedas.Value += 10
+		moeda:Destroy()
+	end
+end)`},
+{cat:"Jogadores",t:"Moeda que volta",d:"Some ao pegar e reaparece depois de 5 segundos.",o:"Script dentro da Part da moeda",c:`local moeda = script.Parent
+local ativa = true
+
+moeda.Touched:Connect(function(hit)
+	local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+	if player and ativa then
+		ativa = false
+		player.leaderstats.Moedas.Value += 1
+		moeda.Transparency = 1
+		task.wait(5)
+		moeda.Transparency = 0
+		ativa = true
+	end
+end)`},
+{cat:"Jogadores",t:"Ganhar moedas com o tempo",d:"Cada jogador ganha 1 moeda por segundo.",o:"Script em ServerScriptService (com o placar)",c:`while true do
+	task.wait(1)
+	for _, player in ipairs(game.Players:GetPlayers()) do
+		local stats = player:FindFirstChild("leaderstats")
+		if stats then
+			stats.Moedas.Value += 1
+		end
+	end
+end`},
+{cat:"Cliques",t:"Botão que abre uma porta",d:"Clique na porta para ela abrir e fechar.",o:"Script dentro da Part da porta + um ClickDetector dentro dela",c:`local porta = script.Parent
+local clique = porta:WaitForChild("ClickDetector")
+local aberta = false
+
+clique.MouseClick:Connect(function()
+	aberta = not aberta
+	porta.Transparency = aberta and 0.8 or 0
+	porta.CanCollide = not aberta
+end)`},
+{cat:"Cliques",t:"Porta que desliza (Tween)",d:"A porta se move suavemente para cima quando clicada.",o:"Script dentro da Part + ClickDetector",c:`local TweenService = game:GetService("TweenService")
+local porta = script.Parent
+local fechada = porta.Position
+local info = TweenInfo.new(1, Enum.EasingStyle.Quad)
+
+porta.ClickDetector.MouseClick:Connect(function()
+	local cima = fechada + Vector3.new(0, 10, 0)
+	TweenService:Create(porta, info, {Position = cima}):Play()
+	task.wait(3)
+	TweenService:Create(porta, info, {Position = fechada}):Play()
+end)`},
+{cat:"Cliques",t:"Contador de cliques",d:"Mostra quantas vezes a peça foi clicada.",o:"Script dentro da Part + ClickDetector",c:`local bloco = script.Parent
+local cliques = 0
+
+bloco.ClickDetector.MouseClick:Connect(function(player)
+	cliques += 1
+	print(player.Name .. " clicou! Total: " .. cliques)
+end)`},
+{cat:"GUI",t:"Botão na tela",d:"Um botão que mostra uma mensagem quando clicado.",o:"LocalScript dentro de um TextButton (StarterGui > ScreenGui)",c:`local botao = script.Parent
+local cliques = 0
+
+botao.MouseButton1Click:Connect(function()
+	cliques += 1
+	botao.Text = "Cliquei " .. cliques .. " vezes"
+end)`},
+{cat:"GUI",t:"Mostrar moedas na tela",d:"Um texto que atualiza sozinho com suas moedas.",o:"LocalScript dentro de um TextLabel",c:`local player = game.Players.LocalPlayer
+local texto = script.Parent
+local moedas = player:WaitForChild("leaderstats"):WaitForChild("Moedas")
+
+local function atualizar()
+	texto.Text = "Moedas: " .. moedas.Value
+end
+
+atualizar()
+moedas.Changed:Connect(atualizar)`},
+{cat:"GUI",t:"Abrir e fechar menu",d:"Um botão que mostra e esconde um Frame.",o:"LocalScript dentro do botão; o Frame se chama \"Menu\"",c:`local botao = script.Parent
+local menu = botao.Parent:WaitForChild("Menu")
+
+botao.MouseButton1Click:Connect(function()
+	menu.Visible = not menu.Visible
+end)`},
+{cat:"Avançado",t:"Contagem regressiva da rodada",d:"Um timer que avisa quando a rodada começa.",o:"Script em ServerScriptService",c:`local function rodada()
+	for i = 10, 1, -1 do
+		print("Começa em " .. i)
+		task.wait(1)
+	end
+	print("Valendo!")
+	task.wait(60)            -- rodada de 1 minuto
+	print("Fim da rodada")
+end
+
+while true do
+	rodada()
+end`},
+{cat:"Avançado",t:"RemoteEvent (cliente fala com servidor)",d:"Um botão na tela pede ao servidor para dar moedas.",o:"Crie um RemoteEvent \"DarMoeda\" no ReplicatedStorage",c:`-- Script em ServerScriptService
+local evento = game.ReplicatedStorage.DarMoeda
+evento.OnServerEvent:Connect(function(player)
+	player.leaderstats.Moedas.Value += 1
+end)
+
+-- LocalScript dentro de um TextButton
+local evento = game.ReplicatedStorage:WaitForChild("DarMoeda")
+script.Parent.MouseButton1Click:Connect(function()
+	evento:FireServer()
+end)`},
+{cat:"Avançado",t:"Salvar moedas (DataStore)",d:"As moedas continuam quando o jogador volta. Ative API Services nas configurações do jogo.",o:"Script em ServerScriptService",c:`local DataStore = game:GetService("DataStoreService")
+local banco = DataStore:GetDataStore("Moedas")
+
+game.Players.PlayerAdded:Connect(function(player)
+	local stats = Instance.new("Folder", player)
+	stats.Name = "leaderstats"
+	local moedas = Instance.new("IntValue", stats)
+	moedas.Name = "Moedas"
+
+	local ok, valor = pcall(function()
+		return banco:GetAsync(player.UserId)
+	end)
+	if ok and valor then moedas.Value = valor end
+end)
+
+game.Players.PlayerRemoving:Connect(function(player)
+	pcall(function()
+		banco:SetAsync(player.UserId, player.leaderstats.Moedas.Value)
+	end)
+end)`},
+{cat:"Avançado",t:"Dar uma ferramenta",d:"Todo jogador ganha a ferramenta ao entrar.",o:"Coloque uma Tool chamada \"Espada\" no ServerStorage",c:`local espada = game.ServerStorage:WaitForChild("Espada")
+
+game.Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(function()
+		espada:Clone().Parent = player.Backpack
+	end)
+end)`},
+{cat:"Avançado",t:"Loja simples",d:"Clique para comprar velocidade por 50 moedas.",o:"Script dentro de uma Part + ClickDetector",c:`local preco = 50
+
+script.Parent.ClickDetector.MouseClick:Connect(function(player)
+	local moedas = player.leaderstats.Moedas
+	local humanoid = player.Character and player.Character:FindFirstChild("Humanoid")
+	if moedas.Value >= preco and humanoid then
+		moedas.Value -= preco
+		humanoid.WalkSpeed = 32
+		print(player.Name .. " comprou velocidade!")
+	else
+		print("Moedas insuficientes")
+	end
+end)`}
+];
+
+const CATS=["Todos",...new Set(EX.map(e=>e.cat))];
+let cat="Todos";
+const esc=s=>s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const KW=/\b(local|function|end|if|then|else|elseif|for|in|do|while|return|not|and|or|true|false|nil)\b/g;
+function hl(code){
+  return code.split("\n").map(l=>{
+    const i=l.indexOf("--");
+    let a=i>=0?l.slice(0,i):l, c=i>=0?l.slice(i):"";
+    a=esc(a).replace(/(&quot;.*?&quot;)/g,'<span class="s">$1</span>')
+      .replace(/\b(\d+(\.\d+)?)\b/g,'<span class="n">$1</span>')
+      .replace(KW,'<span class="k">$1</span>');
+    return a+(c?'<span class="c">'+esc(c)+'</span>':"");
+  }).join("\n");
+}
+const chips=document.getElementById("chips"),grid=document.getElementById("grid"),q=document.getElementById("q"),count=document.getElementById("count");
+chips.innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+function render(){
+  const t=q.value.trim().toLowerCase();
+  const list=EX.map((e,i)=>({...e,i})).filter(e=>(cat==="Todos"||e.cat===cat)&&(!t||(e.t+" "+e.d+" "+e.c+" "+e.cat).toLowerCase().includes(t)));
+  count.textContent=list.length+(list.length===1?" exemplo":" exemplos");
+  grid.innerHTML=list.length?list.map(e=>`<article class="card">
+    <div class="hd"><span class="tag">${esc(e.cat)}</span><h2>${esc(e.t)}</h2><p>${esc(e.d)}</p>
+    <div class="onde">Onde colocar: <code>${esc(e.o)}</code></div></div>
+    <div class="code"><button class="cp" data-i="${e.i}">Copiar</button><pre><code>${hl(e.c)}</code></pre></div></article>`).join("")
+    :'<p class="vazio">Nenhum exemplo encontrado. Tente outra palavra.</p>';
+}
+chips.addEventListener("click",ev=>{
+  const b=ev.target.closest(".chip");if(!b)return;
+  cat=b.dataset.c;
+  chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+});
+q.addEventListener("input",render);
+grid.addEventListener("click",async ev=>{
+  const b=ev.target.closest(".cp");if(!b)return;
+  try{await navigator.clipboard.writeText(EX[b.dataset.i].c);b.textContent="Copiado!";b.classList.add("ok");}
+  catch(e){b.textContent="Selecione e copie";}
+  setTimeout(()=>{b.textContent="Copiar";b.classList.remove("ok");},1600);
+});
+render();
+}
+</script>
+<div class="ck" id="ck" role="dialog" aria-labelledby="ckt" aria-describedby="ckd" hidden>
+  <h3 id="ckt">🍪 Cookies</h3>
+  <p id="ckd">Este site usa cookies para lembrar suas preferências e melhorar sua experiência. Você aceita?</p>
+  <div class="bt"><button type="button" id="ckn">Recusar</button><button type="button" class="ac" id="cky">Aceitar</button></div>
+</div>
+<script>
+{
+  const K="sbk-cookies",box=document.getElementById("ck");
+  let salvo=null;try{salvo=localStorage.getItem(K)}catch(e){}
+  if(!salvo){box.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add("on")));}
+  const fechar=v=>{try{localStorage.setItem(K,v)}catch(e){}box.classList.remove("on");setTimeout(()=>box.hidden=true,400);};
+  document.getElementById("cky").addEventListener("click",()=>fechar("aceito"));
+  document.getElementById("ckn").addEventListener("click",()=>fechar("recusado"));
+}
+</script>
+</body>
+</html>
